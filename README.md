@@ -15,6 +15,7 @@ A web application that helps users tailor their resumes to specific job descript
 ## Tech Stack
 
 ### Backend
+
 - Python 3.11+
 - FastAPI
 - Playwright (for JD scraping)
@@ -22,6 +23,7 @@ A web application that helps users tailor their resumes to specific job descript
 - OpenAI API (for AI-powered suggestions)
 
 ### Frontend
+
 - React 18 with TypeScript
 - Tailwind CSS
 - Axios

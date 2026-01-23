@@ -9,6 +9,7 @@ The JD-Based Resume Editor is a web application that helps users tailor their re
 ## 2. Core Features
 
 ### 2.1 Job Description Input
+
 - **Input Method**: URL only (LinkedIn, Indeed, or similar job sites)
 - **Processing**:
   - Fetch page content via headless browser
@@ -22,6 +23,7 @@ The JD-Based Resume Editor is a web application that helps users tailor their re
 - **Output**: Structured JSON object
 
 ### 2.2 Resume Input
+
 - **Input Method**: DOCX file upload only
 - **Processing**:
   - Parse DOCX structure
@@ -37,6 +39,7 @@ The JD-Based Resume Editor is a web application that helps users tailor their re
 - **Output**: Structured JSON object
 
 ### 2.3 Gap Analysis
+
 - Compare JD requirements against resume content
 - Identify:
   - Missing skills
@@ -45,6 +48,7 @@ The JD-Based Resume Editor is a web application that helps users tailor their re
   - Optimization opportunities
 
 ### 2.4 Change Suggestions
+
 - Generate explicit change objects containing:
   - Change type (Add/Modify/Remove)
   - Target section
@@ -54,6 +58,7 @@ The JD-Based Resume Editor is a web application that helps users tailor their re
   - Confidence score
 
 ### 2.5 Change Application
+
 - User can:
   - Accept individual changes
   - Reject individual changes
@@ -62,6 +67,7 @@ The JD-Based Resume Editor is a web application that helps users tailor their re
 - All changes are tracked in a change log
 
 ### 2.6 Resume Export
+
 - Export modified resume as DOCX
 - Options:
   - Edit original resume
@@ -72,17 +78,20 @@ The JD-Based Resume Editor is a web application that helps users tailor their re
 ## 3. User Interface
 
 ### 3.1 Main Layout
+
 - **Left Panel**: JD URL input and extracted information
 - **Center Panel**: Resume preview with diff highlighting
 - **Right Panel**: Change suggestions list
 
 ### 3.2 Visual Indicators
+
 - **Green highlight**: Added content
 - **Red highlight**: Removed content
 - **Yellow highlight**: Modified content
 - **Hover**: Shows change reason
 
 ### 3.3 Controls
+
 - URL input field with "Analyze" button
 - File upload for DOCX
 - Per-change accept/reject/revert buttons
@@ -93,12 +102,14 @@ The JD-Based Resume Editor is a web application that helps users tailor their re
 ## 4. Constraints
 
 ### 4.1 Prohibited Features
+
 - No user authentication
 - No user accounts
 - No data persistence beyond session
 - No content fabrication
 
 ### 4.2 Data Integrity
+
 - Original resume content must be preserved
 - No automatic changes without user visibility
 - All modifications must be reversible
@@ -108,11 +119,12 @@ The JD-Based Resume Editor is a web application that helps users tailor their re
 ## 5. Non-Functional Requirements
 
 ### 5.1 Performance
+
 - JD scraping: < 10 seconds
 - Resume parsing: < 5 seconds
 - Change generation: < 15 seconds
 
 ### 5.2 Compatibility
+
 - Modern browsers (Chrome, Firefox, Edge, Safari)
 - DOCX files from Microsoft Word, Google Docs, LibreOffice
-
