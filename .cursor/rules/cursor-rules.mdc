@@ -1,0 +1,153 @@
+---
+alwaysApply: true
+---
+
+# Cursor Rules – JD-Based Resume Editor
+
+These rules govern how Cursor (AI coding assistant) must behave while generating, modifying, or reviewing code for this project.
+
+---
+
+## 1. General Principles
+
+- The system must strictly follow the Functional Specification, Technical Specification, and Tasks documents.
+- No assumptions, features, or behaviors outside these documents are allowed.
+- Code generation must be deterministic, explainable, and reversible.
+- Free-form or uncontrolled AI rewriting is not permitted.
+
+---
+
+## 2. Job Description (JD) Handling Rules
+
+- JD input must be accepted **only via a URL** (LinkedIn, Indeed, or similar job sites).
+- The system must:
+  - Fetch the page content
+  - Extract **only relevant information**:
+    - Role
+    - Responsibilities
+    - Skills
+    - Keywords
+  - Explicitly ignore:
+    - UI elements
+    - Ads
+    - Navigation menus
+    - Unrelated page content
+- JD data must be converted into **structured JSON** before further processing.
+
+---
+
+## 3. Resume Handling Rules
+
+- Resume input must be accepted **only in DOCX format**.
+- The resume parser must extract:
+  - Sections (Summary, Experience, Skills, Projects, Education)
+  - Bullet points
+  - Keywords
+- Resume data must be converted into a **structured JSON schema**.
+- No resume content may be modified directly without passing through the Change Engine.
+
+---
+
+## 4. Change Engine Rules
+
+- All resume modifications must be driven by:
+  - JD → Skill extraction
+  - Resume → Gap analysis
+- The Change Engine must:
+  - Generate explicit change objects
+  - Apply changes only via these objects
+- Each change must include:
+  - Change type (Add / Modify / Remove)
+  - Reason (derived from JD)
+  - Affected resume section
+- Free-form rewriting without a change object is forbidden.
+
+---
+
+## 5. Change Transparency & Revert Rules
+
+- Every applied change must be:
+  - Logged in a structured JSON change log
+  - Rendered in the UI with visual diff highlighting
+- The user must be able to:
+  - View what content was added, modified, or removed
+  - Revert **any individual change**
+- Reverting a change must restore the resume to its previous state without side effects.
+
+---
+
+## 6. Resume Output Rules
+
+- The system must support:
+  - Editing the original resume, OR
+  - Generating a new resume using predefined templates
+- Generated resumes must preserve:
+  - Original factual content
+  - User experience history
+- Content fabrication or exaggeration is not allowed.
+
+---
+
+## 7. Frontend Rules
+
+- The frontend must:
+  - Display resume previews with diff highlighting
+  - Show hover-based explanations for changes
+  - Provide per-change revert controls
+- UI must follow a **minimalist design approach**.
+- No hidden or automatic changes without user visibility.
+
+---
+
+## 8. Backend & Architecture Rules
+
+- Backend must follow the defined architecture:
+  - JD Scraper
+  - Resume Parser (DOCX)
+  - Change Engine
+  - Change Log Store
+- Recommended technologies must be respected:
+  - Python (FastAPI)
+  - python-docx
+  - Playwright for JD scraping
+- APIs must exchange **structured JSON only**.
+
+---
+
+## 9. AI Usage Rules
+
+- AI output must:
+  - Follow a strict schema
+  - Include reasoning per change
+  - Avoid uncontrolled text generation
+- AI must not:
+  - Rewrite entire sections arbitrarily
+  - Introduce content not supported by JD or resume
+
+---
+
+## 10. Validation & Quality Rules
+
+- All features must be validated via:
+  - Unit tests
+  - Integration tests
+  - Visual validation
+- A self-correction loop must exist to:
+  - Detect regressions
+  - Fix regressions before feature completion
+- No feature is considered complete unless validation passes.
+
+---
+
+## 11. Task Execution Rules
+
+- Development must follow defined phases:
+  - Initialization
+  - Backend Core
+  - AI Change Engine
+  - Frontend
+  - Validation
+- Previously completed features must not regress.
+- Full test suite must be runnable at any time.
+
+---
