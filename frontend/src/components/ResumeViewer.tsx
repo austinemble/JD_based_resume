@@ -2,9 +2,10 @@
  * Resume Viewer Component - Displays resume with diff highlighting
  */
 
-import React from 'react';
-import { FileText, User, Briefcase, GraduationCap, Code2, Award, FolderKanban } from 'lucide-react';
+import React, { useState } from 'react';
+import { FileText, User, Briefcase, GraduationCap, Code2, Award, FolderKanban, Download, Loader2 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
+import { exportResume } from '../services/api';
 import type { ChangeObject } from '../types';
 
 interface SectionProps {
@@ -51,6 +52,33 @@ function HighlightedText({ text, change, path }: HighlightedTextProps) {
 
 export function ResumeViewer() {
   const { state } = useApp();
+  const [exporting, setExporting] = useState(false);
+  const [exportError, setExportError] = useState<string | null>(null);
+  
+  const handleExport = async () => {
+    if (!state.resume) return;
+    
+    setExporting(true);
+    setExportError(null);
+    
+    try {
+      const blob = await exportResume(state.resume.id);
+      
+      // Create download link
+      const url = window.URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `${state.resume.sections.contact.name.replace(/\s+/g, '_')}_Resume.docx`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      window.URL.revokeObjectURL(url);
+    } catch (error) {
+      setExportError(error instanceof Error ? error.message : 'Failed to export resume');
+    } finally {
+      setExporting(false);
+    }
+  };
   
   if (!state.resume) {
     return (
@@ -72,15 +100,41 @@ export function ResumeViewer() {
   
   return (
     <div className="card p-6 animate-fade-in">
-      <div className="flex items-center gap-3 mb-6">
-        <div className="w-10 h-10 rounded-lg bg-slate-700 flex items-center justify-center">
-          <FileText className="w-5 h-5 text-slate-300" />
+      <div className="flex items-center justify-between mb-6">
+        <div className="flex items-center gap-3">
+          <div className="w-10 h-10 rounded-lg bg-slate-700 flex items-center justify-center">
+            <FileText className="w-5 h-5 text-slate-300" />
+          </div>
+          <div>
+            <h2 className="text-lg font-semibold text-slate-100">Resume Preview</h2>
+            <p className="text-sm text-slate-400">{state.resume.filename}</p>
+          </div>
         </div>
-        <div>
-          <h2 className="text-lg font-semibold text-slate-100">Resume Preview</h2>
-          <p className="text-sm text-slate-400">{state.resume.filename}</p>
-        </div>
+        
+        <button
+          onClick={handleExport}
+          disabled={exporting}
+          className="btn-primary flex items-center gap-2"
+        >
+          {exporting ? (
+            <>
+              <Loader2 className="w-4 h-4 animate-spin" />
+              Exporting...
+            </>
+          ) : (
+            <>
+              <Download className="w-4 h-4" />
+              Export DOCX
+            </>
+          )}
+        </button>
       </div>
+      
+      {exportError && (
+        <div className="mb-4 p-3 bg-danger-900/30 border border-danger-700/50 rounded-lg">
+          <p className="text-sm text-danger-300">{exportError}</p>
+        </div>
+      )}
       
       <div className="bg-white rounded-lg p-6 text-slate-900 font-serif text-sm leading-relaxed max-h-[600px] overflow-y-auto">
         {/* Contact Info */}
